@@ -9,9 +9,10 @@ import type { BlogPost } from "@/types/content";
 function BlogCard({ blog }: { blog: BlogPost }) {
   return (
     <MotionDiv
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
+      initial={{ opacity: 0, y: 30, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.65, ease: "easeOut" }}
       className="glass group flex min-h-72 w-[18rem] shrink-0 flex-col rounded-3xl p-6 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-aqua/30 hover:shadow-glow sm:w-[21rem]"
     >
       <div className="mb-5 flex items-center justify-between">

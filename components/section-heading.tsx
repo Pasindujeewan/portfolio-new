@@ -11,10 +11,10 @@ export function SectionHeading({
 }) {
   return (
     <MotionDiv
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.35 }}
-      transition={{ duration: 0.55 }}
+      initial={{ opacity: 0, y: 28, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
       className="mx-auto mb-12 max-w-3xl text-center md:mb-14"
     >
       <p className="mb-4 inline-flex rounded-full border border-aqua/25 bg-aqua/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-aqua">{eyebrow}</p>

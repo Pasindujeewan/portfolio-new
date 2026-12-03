@@ -65,10 +65,14 @@ export function AboutSection() {
             return (
               <MotionDiv
                 key={skill.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ delay: index * 0.05 }}
+                initial={{ opacity: 0, y: 30, scale: 0.985 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  delay: index * 0.06,
+                  duration: 0.65,
+                  ease: "easeOut",
+                }}
                 className={`glass group relative flex min-h-56 flex-col overflow-hidden rounded-3xl p-5 shadow-lg shadow-black/[0.03] transition duration-300 hover:-translate-y-1 hover:border-aqua/30 hover:shadow-glow sm:p-6 ${
                   isFeatured
                     ? "min-h-80 sm:col-span-2 lg:col-span-2 lg:row-span-2 lg:p-8"
