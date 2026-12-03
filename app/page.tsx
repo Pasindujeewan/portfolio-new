@@ -41,7 +41,7 @@ export default async function Page() {
           }}
         />
         <main>
-          <HomeSection />
+          <HomeSection status={data.status} />
           <AboutSection />
           <ProjectsSection projects={data.projects} />
           <EducationSection education={data.education} />

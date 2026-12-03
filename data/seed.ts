@@ -4,5 +4,9 @@ export const seedData: PortfolioData = {
   projects: [],
   blogs: [],
   education: [],
-  messages: []
+  messages: [],
+  status: {
+    enabled: true,
+    message: "Currently open to work and available for internships and collaborations."
+  }
 };

@@ -38,11 +38,17 @@ export type ContactMessage = {
   createdAt: string;
 };
 
+export type AvailabilityStatus = {
+  enabled: boolean;
+  message: string;
+};
+
 export type PortfolioData = {
   projects: Project[];
   blogs: BlogPost[];
   education: EducationItem[];
   messages: ContactMessage[];
+  status: AvailabilityStatus;
 };
 
 export type SkillCard = {

@@ -59,7 +59,10 @@ projects
 blogs
 education
 messages
+site_settings
 ```
+
+Before using the dashboard availability-status editor, run the migration in `supabase/migrations/20261203223000_create_site_settings.sql` in the Supabase SQL Editor. The table is accessed only through the server-side service key.
 
 ## Install Dependency
 

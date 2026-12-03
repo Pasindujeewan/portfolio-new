@@ -9,6 +9,7 @@ import {
   Mail,
   UserRound,
 } from "lucide-react";
+import { CustomCursor } from "@/components/custom-cursor";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [
@@ -68,6 +69,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <CustomCursor />
       <header className="fixed left-5 right-5 top-5 z-40 hidden items-center justify-between sm:left-7 sm:right-7 lg:flex">
         <a
           href="#home"

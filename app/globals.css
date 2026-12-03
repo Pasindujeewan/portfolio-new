@@ -55,6 +55,80 @@ body {
   font-family: var(--font-jetbrains-mono), monospace;
 }
 
+.matrix-rain {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 12%,
+    #000 78%,
+    transparent 100%
+  );
+}
+
+.custom-cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 160ms ease;
+  }
+
+  .custom-cursor-active,
+  .custom-cursor-active body,
+  .custom-cursor-active body * {
+    cursor: none !important;
+  }
+
+  .custom-cursor-active .custom-cursor {
+    opacity: 1;
+  }
+
+  .custom-cursor-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #60a5fa;
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.65);
+    transform: translate(-50%, -50%);
+  }
+
+  .custom-cursor-ring {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(96, 165, 250, 0.7);
+    border-radius: 50%;
+    background: rgba(59, 130, 246, 0.06);
+    box-shadow: 0 0 18px rgba(59, 130, 246, 0.14);
+    transform: translate(-50%, -50%);
+    transition:
+      width 180ms ease,
+      height 180ms ease,
+      border-color 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .custom-cursor-hover .custom-cursor-dot {
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+
+  .custom-cursor-hover .custom-cursor-ring {
+    width: 46px;
+    height: 46px;
+    border-color: rgba(96, 165, 250, 0.95);
+    background: rgba(59, 130, 246, 0.14);
+    box-shadow: 0 0 24px rgba(59, 130, 246, 0.24);
+  }
+}
+
 :focus-visible {
   outline: 2px solid #3b82f6;
   outline-offset: 3px;
