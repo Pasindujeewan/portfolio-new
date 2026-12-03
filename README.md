@@ -46,6 +46,8 @@ Run this SQL in Supabase SQL Editor:
 supabase/schema.sql
 ```
 
+The portfolio availability message is stored in `site_settings`. Apply the migration in `supabase/migrations/20261203223000_create_site_settings.sql` to your Supabase project before using the dashboard status editor.
+
 If you see permission errors, run:
 
 ```txt

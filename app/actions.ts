@@ -2,9 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { addMessage, deleteBlog, deleteEducation, deleteMessage, deleteProject, upsertBlog, upsertEducation, upsertProject } from "@/lib/store";
+import { addMessage, deleteBlog, deleteEducation, deleteMessage, deleteProject, saveAvailabilityStatus, upsertBlog, upsertEducation, upsertProject } from "@/lib/store";
 import { clearSession, setSession } from "@/lib/auth";
-import { blogSchema, contactSchema, educationSchema, loginSchema, projectSchema } from "@/lib/validation";
+import { blogSchema, contactSchema, educationSchema, loginSchema, projectSchema, statusSchema } from "@/lib/validation";
 import { slugify, uid } from "@/lib/utils";
 
 export type ActionState = {
@@ -163,6 +163,18 @@ export async function removeEducation(formData: FormData) {
   revalidatePath("/admin/education");
   const redirectTo = adminRedirectPath(formData);
   if (redirectTo) redirect(withToast(redirectTo, "Education item deleted successfully."));
+}
+
+export async function saveStatus(formData: FormData) {
+  const parsed = statusSchema.parse({
+    message: field(formData, "message"),
+    enabled: formData.get("enabled") === "on"
+  });
+
+  await saveAvailabilityStatus(parsed);
+  revalidatePath("/");
+  revalidatePath("/admin");
+  redirect(withToast("/admin", "Status bar updated."));
 }
 
 export async function removeMessage(formData: FormData) {

@@ -1,7 +1,17 @@
-import { ArrowRight, Github, Linkedin, Mail, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Mail,
+  Sparkles,
+} from "lucide-react";
 import Image from "next/image";
 import profileImage from "@/asseats/Pasindu_Image.png";
+import { MatrixRain } from "@/components/matrix-rain";
 import { MotionDiv, MotionSection } from "@/components/motion";
+import { RotatingQuote } from "@/components/rotating-quote";
+import type { AvailabilityStatus } from "@/types/content";
 
 const words = [
   "Full-Stack Engineering",
@@ -12,7 +22,7 @@ const words = [
   "API Integration",
 ];
 
-export function HomeSection() {
+export function HomeSection({ status }: { status: AvailabilityStatus }) {
   return (
     <MotionSection
       id="home"
@@ -26,6 +36,7 @@ export function HomeSection() {
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
         <div className="absolute inset-0 bg-soft-grid bg-[length:38px_38px] opacity-70 dark:opacity-40" />
+        <MatrixRain />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-slate-50/60 to-transparent dark:from-[#09090b]/50" />
       </div>
       <div className="mx-auto grid w-full max-w-6xl items-center justify-items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:justify-items-stretch">
@@ -73,13 +84,28 @@ export function HomeSection() {
             <h1 className="mx-auto max-w-4xl text-4xl font-bold leading-tight tracking-[-0.055em] text-slate-950 dark:text-white sm:text-5xl md:text-7xl lg:mx-0">
               Pasindu Jeewana
             </h1>
-            <blockquote className="mx-auto mt-6 max-w-3xl text-[1.75rem] font-semibold leading-[1.2] tracking-[-0.04em] text-slate-800 dark:text-slate-100 sm:text-4xl md:mt-7 md:text-5xl lg:mx-0">
-              It&apos;s not about being advanced, it&apos;s about being solid at
-              the <span className="text-aqua">basics.</span>
-            </blockquote>
+            <RotatingQuote />
           </MotionDiv>
+          {status.enabled ? (
+            <MotionDiv
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.18, duration: 0.45 }}
+              className="mt-5 flex justify-center lg:justify-start"
+            >
+              <div className="inline-flex max-w-full items-center gap-3 rounded-2xl rounded-bl-md border border-emerald-500/20 bg-gradient-to-r from-emerald-500/[0.08] to-white/60 px-4 py-3 text-left shadow-sm shadow-emerald-950/[0.04] dark:to-white/[0.035]">
+                <span className="relative flex h-2.5 w-2.5 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
+                </span>
+                <span className="min-w-0 break-words text-xs font-medium leading-5 text-slate-700 dark:text-slate-300 sm:text-sm">
+                  {status.message}
+                </span>
+              </div>
+            </MotionDiv>
+          ) : null}
           <MotionDiv
-            className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start"
+            className="mt-6 flex flex-wrap justify-center gap-2.5 lg:justify-start"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
@@ -87,9 +113,13 @@ export function HomeSection() {
             {words.map((word, index) => (
               <span
                 key={word}
-                className="rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition-colors duration-200 hover:border-aqua/40 hover:bg-aqua/10 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/65 px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm shadow-slate-950/[0.025] transition duration-200 hover:-translate-y-0.5 hover:border-aqua/40 hover:bg-aqua/[0.06] hover:text-slate-950 dark:border-white/10 dark:bg-white/[0.035] dark:text-slate-300 dark:hover:text-white"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
+                <span
+                  aria-hidden="true"
+                  className="h-1 w-1 shrink-0 rounded-full bg-aqua/80"
+                />
                 {word}
               </span>
             ))}
@@ -102,15 +132,23 @@ export function HomeSection() {
           >
             <a
               href="#projects"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3 font-semibold text-white shadow-lg shadow-slate-950/15 transition duration-200 hover:-translate-y-0.5 hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:shadow-black/10 dark:hover:bg-slate-200"
+              className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-br from-slate-950 to-slate-800 px-6 py-3 font-semibold text-white shadow-lg shadow-slate-950/15 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-950/20 dark:from-white dark:to-slate-200 dark:text-slate-950 dark:shadow-black/10 dark:hover:to-white"
             >
-              View Projects <ArrowRight size={18} />
+              View Projects
+              <ArrowRight
+                size={18}
+                className="transition-transform duration-200 group-hover:translate-x-1"
+              />
             </a>
             <a
               href="#contact"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 bg-white/70 px-6 py-3 font-semibold text-slate-800 transition duration-200 hover:-translate-y-0.5 hover:border-aqua hover:text-aqua dark:border-white/15 dark:bg-white/[0.04] dark:text-white"
+              className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-2xl border border-slate-300/80 bg-white/55 px-6 py-3 font-semibold text-slate-800 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-aqua/50 hover:bg-white hover:text-aqua dark:border-white/15 dark:bg-white/[0.035] dark:text-white dark:hover:bg-white/[0.08]"
             >
               Contact Me
+              <ArrowUpRight
+                size={17}
+                className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
             </a>
           </MotionDiv>
           <MotionDiv

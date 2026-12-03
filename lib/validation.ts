@@ -41,3 +41,8 @@ export const educationSchema = z.object({
   description: z.string().trim().min(10),
   type: z.enum(["degree", "certification"])
 });
+
+export const statusSchema = z.object({
+  message: z.string().trim().min(3, "Status message must be at least 3 characters.").max(120, "Status message must be 120 characters or fewer."),
+  enabled: z.boolean()
+});

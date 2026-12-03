@@ -3,7 +3,7 @@ import path from "path";
 import { seedData } from "@/data/seed";
 import { normalizeProjectCategory } from "@/lib/project-categories";
 import { createSupabaseAdminClient, hasSupabaseConfig } from "@/lib/supabase";
-import type { BlogPost, ContactMessage, EducationItem, PortfolioData, Project } from "@/types/content";
+import type { AvailabilityStatus, BlogPost, ContactMessage, EducationItem, PortfolioData, Project } from "@/types/content";
 
 const dataDir = path.join(process.cwd(), "data");
 const dataFile = path.join(dataDir, "db.json");
@@ -44,6 +44,7 @@ async function readFileData(): Promise<PortfolioData> {
   const data = JSON.parse(raw) as PortfolioData;
   return {
     ...data,
+    status: data.status ?? seedData.status,
     projects: data.projects.map((project) => ({
       ...project,
       category: normalizeProjectCategory(project.category),
@@ -99,24 +100,46 @@ export async function readData(): Promise<PortfolioData> {
   if (!hasSupabaseConfig()) return readFileData();
 
   const supabase = createSupabaseAdminClient();
-  const [projectsResult, blogsResult, educationResult, messagesResult] = await Promise.all([
+  const [projectsResult, blogsResult, educationResult, messagesResult, statusResult] = await Promise.all([
     supabase.from("projects").select("*").order("created_at", { ascending: false }),
     supabase.from("blogs").select("*").order("created_at", { ascending: false }),
     supabase.from("education").select("*").order("created_at", { ascending: false }),
-    supabase.from("messages").select("*").order("created_at", { ascending: false })
+    supabase.from("messages").select("*").order("created_at", { ascending: false }),
+    supabase.from("site_settings").select("enabled,message").eq("id", "availability").maybeSingle()
   ]);
 
   assertSupabaseError(projectsResult.error);
   assertSupabaseError(blogsResult.error);
   assertSupabaseError(educationResult.error);
   assertSupabaseError(messagesResult.error);
+  assertSupabaseError(statusResult.error);
 
   return {
     projects: ((projectsResult.data ?? []) as SupabaseProject[]).map(toProject),
     blogs: ((blogsResult.data ?? []) as SupabaseBlog[]).map(toBlog),
     education: (educationResult.data ?? []) as SupabaseEducation[],
-    messages: ((messagesResult.data ?? []) as SupabaseMessage[]).map(toMessage)
+    messages: ((messagesResult.data ?? []) as SupabaseMessage[]).map(toMessage),
+    status: statusResult.data
+      ? {
+          enabled: statusResult.data.enabled,
+          message: statusResult.data.message
+        }
+      : seedData.status
   };
+}
+
+export async function saveAvailabilityStatus(status: AvailabilityStatus) {
+  if (hasSupabaseConfig()) {
+    const { error } = await createSupabaseAdminClient()
+      .from("site_settings")
+      .upsert({ id: "availability", ...status });
+    assertSupabaseError(error);
+    return;
+  }
+
+  const data = await readFileData();
+  data.status = status;
+  await writeFileData(data);
 }
 
 export async function upsertProject(project: Project) {
