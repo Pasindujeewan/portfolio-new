@@ -15,9 +15,10 @@ export function ContactSection() {
         />
         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <MotionDiv
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            initial={{ opacity: 0, y: 28, scale: 0.99 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
             className="glass rounded-3xl p-6 shadow-lg shadow-black/[0.04] transition duration-300 hover:border-aqua/25"
           >
             <h3 className="text-2xl font-bold text-slate-950 dark:text-white">
@@ -62,9 +63,10 @@ export function ContactSection() {
             </div>
           </MotionDiv>
           <MotionDiv
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            initial={{ opacity: 0, y: 28, scale: 0.99 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
           >
             <ContactForm />
           </MotionDiv>

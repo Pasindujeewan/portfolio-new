@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { PageLoader } from "@/components/page-loader";
 import { ToastProvider } from "@/components/toast";
 import { siteDescription, siteUrl, socialImageUrl } from "@/lib/seo";
 import "./globals.css";
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} antialiased`}>
         <ToastProvider>
+          <PageLoader />
           {children}
         </ToastProvider>
       </body>

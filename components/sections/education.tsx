@@ -68,10 +68,14 @@ export function EducationSection({
               return (
                 <MotionDiv
                   key={item.id}
-                  initial={{ opacity: 0, x: -18 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ delay: index * 0.06 }}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    delay: index * 0.07,
+                    duration: 0.65,
+                    ease: "easeOut",
+                  }}
                   className="relative pl-14 sm:pl-16"
                 >
                   <div className="absolute left-0 top-1 flex h-10 w-10 items-center justify-center rounded-full bg-slate-200 text-slate-700 ring-8 ring-slate-50 dark:bg-white/10 dark:text-white dark:ring-night">

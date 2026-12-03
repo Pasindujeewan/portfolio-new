@@ -81,10 +81,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
   return (
     <MotionDiv
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ delay: index * 0.04 }}
+      initial={{ opacity: 0, y: 30, scale: 0.985 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{
+        delay: index * 0.06,
+        duration: 0.65,
+        ease: "easeOut",
+      }}
       className="glass flex h-[30rem] flex-col overflow-hidden rounded-3xl p-5 shadow-lg shadow-black/[0.04] transition duration-300 hover:-translate-y-1 hover:border-aqua/30 hover:shadow-glow sm:h-[31rem] sm:p-6"
     >
       <div className="flex shrink-0 items-start gap-4">
