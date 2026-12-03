@@ -34,6 +34,9 @@ NEXT_PUBLIC_SITE_URL=
 
 SUPABASE_URL=https://your-project-ref.supabase.co
 SUPABASE_SECRET_KEY=your-secret-key
+GEMINI_API_KEY=your-server-only-gemini-api-key
+# Optional; defaults to a free-tier model.
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 If Supabase variables are missing, the app falls back to local `data/db.json`.
@@ -53,6 +56,12 @@ If you see permission errors, run:
 ```txt
 supabase/fix-permissions.sql
 ```
+
+## Neo Gemini Chat
+
+The floating Neo widget uses the server-only `POST /api/chat` endpoint. Set `GEMINI_API_KEY` in `.env.local` and in your hosting provider's environment settings; the key is never sent to the browser. The default model is `gemini-3.5-flash-lite`, configurable with `GEMINI_MODEL`. The widget asks Gemini for a suggested question when first opened and sends chat requests to this endpoint.
+
+The endpoint limits requests to 8 per minute per server-observed IP address and messages to 1,500 characters. It logs model, character counts, and request duration on the server, and logs request metadata in the browser console during development. Gemini calls use `store: false`, which disables interaction storage but does not change Google's free-tier data-use terms; Google may use submitted content to improve its products. Avoid sending sensitive information.
 
 ## Commands
 
