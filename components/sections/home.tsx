@@ -13,15 +13,6 @@ import { MotionDiv, MotionSection } from "@/components/motion";
 import { RotatingQuote } from "@/components/rotating-quote";
 import type { AvailabilityStatus } from "@/types/content";
 
-const words = [
-  "Full-Stack Engineering",
-  "Cloud Applications",
-  "Mobile Development",
-  "System Design",
-  "DevOps",
-  "API Integration",
-];
-
 export function HomeSection({ status }: { status: AvailabilityStatus }) {
   return (
     <MotionSection
@@ -91,39 +82,39 @@ export function HomeSection({ status }: { status: AvailabilityStatus }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.18, duration: 0.45 }}
-              className="mt-5 flex justify-center lg:justify-start"
+              className="mt-7 flex justify-center lg:justify-start"
             >
-              <div className="inline-flex max-w-full items-center gap-3 rounded-2xl rounded-bl-md border border-emerald-500/20 bg-gradient-to-r from-emerald-500/[0.08] to-white/60 px-4 py-3 text-left shadow-sm shadow-emerald-950/[0.04] dark:to-white/[0.035]">
-                <span className="relative flex h-2.5 w-2.5 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
-                </span>
-                <span className="min-w-0 break-words text-xs font-medium leading-5 text-slate-700 dark:text-slate-300 sm:text-sm">
-                  {status.message}
-                </span>
+              <div className="grid w-full max-w-xl grid-cols-[auto_1fr] items-start gap-x-4 border-y border-slate-950/10 py-4 text-left dark:border-white/10">
+                <div className="flex h-10 items-center">
+                  <span
+                    aria-hidden="true"
+                    className="h-2.5 w-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/10 dark:bg-emerald-400"
+                  />
+                </div>
+                <div className="grid gap-1.5 sm:grid-cols-[1fr_auto] sm:items-center sm:gap-5">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-slate-500 dark:text-slate-400">
+                      Availability
+                    </p>
+                    <p className="mt-1 text-sm leading-6 text-slate-700 dark:text-slate-300">
+                      {status.message}
+                    </p>
+                  </div>
+                  <a
+                    href="#contact"
+                    className="group inline-flex w-fit items-center gap-2 border-b border-slate-950/30 pb-1 text-xs font-bold uppercase tracking-[0.12em] text-slate-950 transition-colors hover:border-aqua hover:text-aqua dark:border-white/30 dark:text-white"
+                  >
+                    Contact
+                    <ArrowRight
+                      size={14}
+                      className="transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
               </div>
             </MotionDiv>
           ) : null}
-          <MotionDiv
-            className="mt-6 flex flex-wrap justify-center gap-2.5 lg:justify-start"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            {words.map((word, index) => (
-              <span
-                key={word}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/65 px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm shadow-slate-950/[0.025] transition duration-200 hover:-translate-y-0.5 hover:border-aqua/40 hover:bg-aqua/[0.06] hover:text-slate-950 dark:border-white/10 dark:bg-white/[0.035] dark:text-slate-300 dark:hover:text-white"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <span
-                  aria-hidden="true"
-                  className="h-1 w-1 shrink-0 rounded-full bg-aqua/80"
-                />
-                {word}
-              </span>
-            ))}
-          </MotionDiv>
           <MotionDiv
             className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:justify-start"
             initial={{ opacity: 0, y: 18 }}
