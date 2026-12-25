@@ -34,6 +34,25 @@ const links = [
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const [activeSection, setActiveSection] = useState("home");
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const updateScrollProgress = () => {
+      const scrollTop = window.scrollY;
+      const scrollHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0);
+    };
+
+    updateScrollProgress();
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress);
+
+    return () => {
+      window.removeEventListener("scroll", updateScrollProgress);
+      window.removeEventListener("resize", updateScrollProgress);
+    };
+  }, []);
 
   useEffect(() => {
     const sections = links
@@ -70,6 +89,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <div
+        aria-hidden="true"
+        className="fixed inset-x-0 top-0 z-[60] h-1 bg-transparent"
+      >
+        <div
+          className="h-full bg-aqua transition-[width] duration-75"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
       <CustomCursor />
       <NeoChat />
       <header className="fixed left-5 right-5 top-5 z-40 hidden items-center justify-between sm:left-7 sm:right-7 lg:flex">
